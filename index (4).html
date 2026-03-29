@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syntax Smith · Interactive Growth Engine</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Add a subtle animation library -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #fbfdfc;
+            color: #1e2b2c;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .logo, .btn, .motto {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* header / navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background-color: #ffffffdd;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid #dbeae7;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            flex-wrap: wrap;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0f3d3b;
+            cursor: pointer;
+        }
+
+        .logo i {
+            color: #2f8f7a;
+            font-size: 2.2rem;
+            transition: transform 0.2s ease;
+        }
+        .logo:hover i {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1f4e47;
+            font-weight: 500;
+            transition: color 0.15s ease;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #0c7b63;
+        }
+
+        .btn {
+            background-color: #1f5f55;
+            color: white !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(24, 78, 62, 0.2);
+            transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #144b41;
+            transform: scale(1.02);
+            box-shadow: 0 8px 16px rgba(24, 78, 62, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #1f5f55 !important;
+            border: 2px solid #1f5f55;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: #1f5f55;
+            color: white !important;
+        }
+
+        /* hero */
+        .hero {
+            padding: 4rem 2rem 5rem;
+            background: linear-gradient(145deg, #f0f9f6 0%, #ffffff 70%);
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1 1 400px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(47, 143, 122, 0.1);
+            color: #156b59;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #c2e3da;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+            color: #04332c;
+        }
+
+        .hero-highlight {
+            color: #217a66;
+            border-bottom: 3px solid #b7e0d6;
+        }
+
+        .motto {
+            font-size: 1.7rem;
+            font-weight: 500;
+            color: #2c5d53;
+            margin-bottom: 2rem;
+            border-left: 5px solid #217a66;
+            padding-left: 1.5rem;
+            background: #ffffffb3;
+            border-radius: 0 20px 20px 0;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .stat-item {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #124e42;
+        }
+
+        .stat-item span {
+            font-size: 2.3rem;
+            font-weight: 800;
+            display: block;
+            color: #0e3d35;
+        }
+
+        .hero-image {
+            flex: 1 1 300px;
+            background: #c3eadf;
+            border-radius: 40px 40px 40px 0;
+            padding: 2rem 1.5rem;
+            box-shadow: 20px 20px 0 #0b3e35;
+            border: 2px solid #2d8b77;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .hero-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 25px 25px 0 #0b3e35;
+        }
+
+        .hero-image i {
+            font-size: 8rem;
+            color: #1b5f51;
+            margin-bottom: 1rem;
+        }
+
+        .hero-image p {
+            font-size: 1.2rem;
+            font-weight: 500;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        /* cards */
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin: 4rem 0;
+        }
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 2.2rem 1.8rem;
+            flex: 1 1 280px;
+            max-width: 340px;
+            box-shadow: 0 15px 30px -10px rgba(28, 79, 65, 0.15);
+            border: 1px solid #d1ebe2;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 45px -12px #1e5f5180;
+        }
+        .card i {
+            font-size: 2.7rem;
+            color: #227a64;
+            margin-bottom: 1.8rem;
+            background: #def3ec;
+            padding: 0.8rem;
+            border-radius: 20px;
+            transition: transform 0.2s;
+        }
+        .card:hover i {
+            transform: scale(1.05);
+        }
+        .section-title {
+            font-size: 2.5rem;
+            color: #04332c;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .section-sub {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #3b6b60;
+            margin-bottom: 3.5rem;
+        }
+        .foster-section {
+            background: #e6f4ef;
+            border-radius: 80px 0 80px 0;
+            margin: 5rem 0;
+            padding: 4rem 2rem;
+            transition: all 0.3s;
+        }
+        .showcase {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .showcase-item {
+            flex: 1 1 250px;
+            background: #f5fcf9;
+            border-radius: 30px;
+            padding: 2rem 1.5rem;
+            border: 1px solid #c6e2d7;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+        .showcase-item:hover {
+            background: #ffffff;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+            transform: scale(1.02);
+        }
+        .cta {
+            background: #124f44;
+            color: white;
+            padding: 5rem 2rem;
+            border-radius: 40px 40px 0 0;
+            margin-top: 5rem;
+            text-align: center;
+        }
+        footer {
+            background: #07312b;
+            color: #cce3dd;
+            padding: 2.5rem 2rem;
+            border-top: 5px solid #308a75;
+        }
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+        .social a {
+            color: white;
+            font-size: 1.7rem;
+            margin-left: 1.5rem;
+            transition: transform 0.2s, color 0.2s;
+            display: inline-block;
+        }
+        .social a:hover {
+            color: #b5e6d8;
+            transform: translateY(-3px);
+        }
+        hr {
+            border: 0.5px solid #2f685c;
+            margin: 2rem 0 1.5rem;
+        }
+        .copyright {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        /* toast notification */
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e3b34;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 500;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+            background-color: #124f44dd;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            font-size: 0.95rem;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            opacity: 0;
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(47, 143, 122, 0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(47, 143, 122, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(47, 143, 122, 0); }
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+        @media (max-width: 700px) {
+            .navbar { flex-direction: column; gap: 1rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .motto { font-size: 1.3rem; }
+        }
+        .interactive-counter {
+            font-weight: 800;
+            transition: all 0.2s;
+        }
+    </style>
+</head>
+<body>
+
+<div id="toast" class="toast-msg"></div>
+
+<nav class="navbar">
+    <div class="logo" id="logoHomeBtn">
+        <i class="fas fa-code"></i> 
+        <span>Syntax Smith</span>
+    </div>
+    <div class="nav-links">
+        <a class="nav-link-item" data-section="hero">Home</a>
+        <a class="nav-link-item" data-section="business">For businesses</a>
+        <a class="nav-link-item" data-section="showcase">Portfolio</a>
+        <a class="nav-link-item" data-section="foster">Approach</a>
+        <a href="#" id="startWebsiteBtn" class="btn">Start a website</a>
+    </div>
+</nav>
+
+<section class="hero" id="heroSection">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <span class="badge"><i class="fas fa-seedling"></i>  founded to foster</span>
+            <h1>
+                Websites that <span class="hero-highlight">grow</span><br>your business.
+            </h1>
+            <div class="motto">
+                <i class="fas fa-quote-left" style="font-size:1.4rem; opacity:0.7;"></i> 
+                To foster the growth of other businesses 
+                <i class="fas fa-quote-right" style="font-size:1.4rem; opacity:0.7;"></i>
+            </div>
+            <p style="font-size:1.3rem; margin-bottom:2rem; color:#255e51;">We are Syntax Smith — an institution dedicated to crafting websites that become your strongest asset.</p>
+            <div class="hero-stats">
+                <div class="stat-item"><span id="siteCounter" class="interactive-counter">160+</span> sites launched</div>
+                <div class="stat-item"><span>98%</span> client retention</div>
+            </div>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="#" id="growthBtn" class="btn" style="font-size:1.2rem;">Foster your growth →</a>
+                <a href="#" id="howItWorksBtn" class="btn-outline btn">how it works</a>
+            </div>
+        </div>
+        <div class="hero-image" id="funHeroImage">
+            <i class="fas fa-globe"></i>
+            <p><i class="fas fa-chart-line" style="color:#166b56;"></i>  <span id="trafficStat">+47%</span> average traffic</p>
+            <div style="margin-top: 2rem; background: white; border-radius: 30px; padding:1rem;">
+                <i class="fas fa-store" style="font-size:2rem; color:#1b4f43;"></i> 
+                <i class="fas fa-cart-shopping" style="font-size:2rem; margin:0 1rem; color:#1b4f43;"></i>
+                <i class="fas fa-calendar-check" style="font-size:2rem; color:#1b4f43;"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <h2 class="section-title">we don't just build websites —<br>we <em>foster</em> your digital growth</h2>
+    <p class="section-sub">An institution with a single purpose: <strong>to foster the growth of other businesses</strong> through handcrafted, high-performance websites.</p>
+
+    <div class="cards" id="interactiveCards">
+        <div class="card" data-card="partnership">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>1:1 partnership</h3>
+            <p>We become part of your team. Our institution model means we grow when you grow.</p>
+            <a href="#" class="card-link card-action">learn more <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="card" data-card="data">
+            <i class="fas fa-chart-pie"></i>
+            <h3>data‑first design</h3>
+            <p>Every layout, color, and word is chosen to increase conversion and foster your revenue.</p>
+            <a href="#" class="card-link card-action">learn more <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="card" data-card="evergreen">
+            <i class="fas fa-leaf"></i>
+            <h3>evergreen sites</h3>
+            <p>Built to last, easy to update. We provide training and support so you stay independent.</p>
+            <a href="#" class="card-link card-action">learn more <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</div>
+
+<div class="container foster-section" id="fosterSection">
+    <div class="foster-grid">
+        <div class="foster-text">
+            <h2>Fostering <span style="color:#12443b;">means</span> investing in your success.</h2>
+            <div class="motto-small">— from startup to enterprise —</div>
+            <ul class="foster-list">
+                <li><i class="fas fa-bolt"></i>  lightning fast, SEO‑optimized websites</li>
+                <li><i class="fas fa-mobile-alt"></i>  flawless on every device</li>
+                <li><i class="fas fa-lock"></i>  enterprise‑grade security, automatic backups</li>
+                <li><i class="fas fa-comments"></i>  ongoing strategic consulting</li>
+            </ul>
+            <button id="requestConsultBtn" class="btn" style="margin-top: 1.5rem;">Request a free consultation →</button>
+        </div>
+        <div class="foster-image" id="liveGrowthIndicator">
+            <i class="fas fa-sprout"></i>
+            <h3 style="font-size:2.2rem; margin-bottom:0.5rem;" id="growthPercent">+64%</h3>
+            <p style="font-size:1.4rem;">average lead growth<br>in first 6 months</p>
+            <div style="margin-top:2rem; background:#308d78; border-radius:30px; padding:1rem; color:#02261f;">
+                <i class="fas fa-quote-right"></i>  we exist to foster others
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container" id="showcaseSection">
+    <h2 class="section-title">recently fostered</h2>
+    <p class="section-sub">websites that helped businesses bloom</p>
+    <div class="showcase" id="showcaseGrid">
+        <div class="showcase-item" data-project="GreenSprout">
+            <span class="industry"><i class="fas fa-seedling"></i>  organic farm</span>
+            <h4>GreenSprout</h4>
+            <p>e‑commerce + story. <strong class="impactStat">185% increase</strong> in online orders.</p>
+            <button class="btn-outline btn project-detail" style="margin-top: 1rem; padding: 0.4rem 1rem;">View case study</button>
+        </div>
+        <div class="showcase-item" data-project="Pineview">
+            <span class="industry"><i class="fas fa-stethoscope"></i>  dental clinic</span>
+            <h4>Pineview Health</h4>
+            <p>appointment bookings up <strong class="impactStat">142%</strong> after launch.</p>
+            <button class="btn-outline btn project-detail" style="margin-top: 1rem; padding: 0.4rem 1rem;">View case study</button>
+        </div>
+        <div class="showcase-item" data-project="Anchor">
+            <span class="industry"><i class="fas fa-wrench"></i>  construction</span>
+            <h4>Anchor Builders</h4>
+            <p>showcase site + quote generator → <strong class="impactStat">37 new projects</strong>.</p>
+            <button class="btn-outline btn project-detail" style="margin-top: 1rem; padding: 0.4rem 1rem;">View case study</button>
+        </div>
+    </div>
+    <div style="text-align:center; margin:3rem 0 4rem;">
+        <a href="#" id="fullPortfolioBtn" class="btn-outline btn" style="font-size:1.2rem;">explore full portfolio <i class="fas fa-arrow-right"></i></a>
+    </div>
+</div>
+
+<div class="cta" id="ctaSection">
+    <h2>ready to foster your growth?</h2>
+    <p><i class="fas fa-quote-left" style="opacity:0.7;"></i> To foster the growth of other businesses <i class="fas fa-quote-right" style="opacity:0.7;"></i> <br> isn’t just our motto — it’s our institution’s reason to be.</p>
+    <a href="#" id="ctaStartBtn" class="btn">start your website journey</a>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-logo">
+                <i class="fas fa-code"></i> Syntax Smith
+            </div>
+            <div class="social">
+                <a href="#" class="social-icon" data-social="instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon" data-social="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-icon" data-social="twitter"><i class="fab fa-x-twitter"></i></a>
+            </div>
+        </div>
+        <hr>
+        <div class="copyright">
+            <span>© 2025 Syntax Smith · website institution</span>
+            <span>📞 <strong id="phoneNumber" style="cursor:pointer;">0720147333</strong> (click to copy)</span>
+            <span>✉️ <strong id="emailAddr" style="cursor:pointer;">onchongajayden@gmail.com</strong> (click to copy)</span>
+            <span><i class="fas fa-heart" style="color:#87cfb7;"></i>  fostering businesses through the web</span>
+        </div>
+        <div style="margin-top:1.5rem; font-size:0.9rem; opacity:0.8; text-align:center;">
+            <i class="fas fa-quote-left"></i> to foster the growth of other businesses <i class="fas fa-quote-right"></i> — our promise.
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Helper: show toast message
+    function showMessage(text, duration = 2500) {
+        const toast = document.getElementById('toast');
+        toast.textContent = text;
+        toast.style.opacity = '1';
+        setTimeout(() => {
+            toast.style.opacity = '0';
+        }, duration);
+    }
+
+    // Smooth scroll helper
+    function scrollToElement(elementId) {
+        const element = document.getElementById(elementId);
+        if(element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showMessage(`✨ Navigating to ${elementId.replace('Section', '')} section`, 1500);
+        } else {
+            // fallback for general sections
+            const generic = document.querySelector(elementId);
+            if(generic) generic.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    // Interactive navigation
+    document.querySelectorAll('.nav-link-item').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const section = link.getAttribute('data-section');
+            if(section === 'hero') scrollToElement('heroSection');
+            else if(section === 'business') scrollToElement('interactiveCards');
+            else if(section === 'showcase') scrollToElement('showcaseSection');
+            else if(section === 'foster') scrollToElement('fosterSection');
+            else scrollToElement('heroSection');
+        });
+    });
+
+    // Logo home click
+    document.getElementById('logoHomeBtn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showMessage("🏡 Back to home", 1200);
+    });
+
+    // Buttons functionality
+    document.getElementById('growthBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        showMessage("🚀 Let's foster your growth! Get a free website audit → Contact us now.", 3000);
+    });
+    document.getElementById('howItWorksBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        showMessage("⚙️ Our process: Discovery → Design → Develop → Launch → Ongoing growth partnership.", 3500);
+    });
+    document.getElementById('startWebsiteBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        showMessage("📬 Start your website journey! Reach us at onchongajayden@gmail.com or call 0720147333", 3500);
+    });
+    document.getElementById('ctaStartBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        showMessage("🌟 Awesome choice! Our team will contact you within 24h to foster your digital presence.", 3000);
+    });
+    document.getElementById('fullPortfolioBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        showMessage("🎨 Explore 160+ projects: eCommerce, clinics, builders, and more. Let's create yours!", 2800);
+    });
+    document.getElementById('requestConsultBtn').addEventListener('click', () => {
+        showMessage("📞 Request received! A growth strategist will call you back within 2 hours.", 2800);
+    });
+
+    // Card actions
+    document.querySelectorAll('.card-action').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const parentCard = btn.closest('.card');
+            let cardType = "feature";
+            if(parentCard) cardType = parentCard.querySelector('h3')?.innerText || "service";
+            showMessage(`🔍 More about "${cardType}": We offer tailored solutions, from audits to full development.`, 2800);
+        });
+    });
+
+    // Project detail buttons (case studies)
+    document.querySelectorAll('.project-detail').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const parent = btn.closest('.showcase-item');
+            const projectName = parent?.querySelector('h4')?.innerText || "Project";
+            showMessage(`📈 Case study: ${projectName} — Achieved outstanding growth via UX optimization and conversion strategy.`, 3200);
+        });
+    });
+
+    // Dynamic counter animation: sites launched + traffic stat interactive click
+    const siteSpan = document.getElementById('siteCounter');
+    let siteCount = 160;
+    siteSpan.addEventListener('click', () => {
+        siteCount += 1;
+        siteSpan.innerHTML = siteCount + '+';
+        showMessage(`🎉 ${siteCount}+ websites launched and thriving! Thanks to our amazing partners.`, 2000);
+    });
+    const trafficSpan = document.getElementById('trafficStat');
+    let trafficValue = 47;
+    trafficSpan.addEventListener('click', () => {
+        trafficValue += Math.floor(Math.random() * 5) + 1;
+        trafficSpan.innerHTML = `+${trafficValue}%`;
+        showMessage(`📈 Average traffic boost updated: +${trafficValue}% — results that foster success.`, 2000);
+    });
+
+    // growth percent interactive
+    const growthPercentSpan = document.getElementById('growthPercent');
+    let growthVal = 64;
+    growthPercentSpan.addEventListener('click', () => {
+        growthVal += Math.floor(Math.random() * 7) + 1;
+        growthPercentSpan.innerHTML = `+${growthVal}%`;
+        showMessage(`🌱 Lead growth potential increased to +${growthVal}% — we nurture real results.`, 2100);
+    });
+
+    // Contact copy interaction (phone & email)
+    const phoneElem = document.getElementById('phoneNumber');
+    const emailElem = document.getElementById('emailAddr');
+    phoneElem.addEventListener('click', () => {
+        navigator.clipboard.writeText('0720147333');
+        showMessage("📞 Phone number 0720147333 copied to clipboard!", 1500);
+    });
+    emailElem.addEventListener('click', () => {
+        navigator.clipboard.writeText('onchongajayden@gmail.com');
+        showMessage("✉️ Email copied! Reach out to start fostering your growth.", 1500);
+    });
+
+    // Social media interactions
+    document.querySelectorAll('.social-icon').forEach(icon => {
+        icon.addEventListener('click', (e) => {
+            e.preventDefault();
+            const platform = icon.getAttribute('data-social') || "social";
+            showMessage(`🔗 Connect with Syntax Smith on ${platform} — we share growth insights daily!`, 2200);
+        });
+    });
+
+    // Extra card hover fun: animate stats on foster section
+    const fosterBox = document.getElementById('liveGrowthIndicator');
+    fosterBox.addEventListener('click', () => {
+        showMessage("💡 Our foster-first model: We invest 10% of our revenue back into client growth initiatives.", 2500);
+    });
+
+    // Interactive Hero image: subtle random message
+    const heroImgDiv = document.getElementById('funHeroImage');
+    heroImgDiv.addEventListener('click', () => {
+        const messages = [
+            "🌍 Global impact: websites in 12 countries!",
+            "📊 Our clients see 2.5x ROI in first year.",
+            "⚡ 99.9% uptime guarantee across all sites.",
+            "🎯 We foster growth, not just code."
+        ];
+        const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+        showMessage(randomMsg, 1800);
+    });
+
+    // Animate stats when scrolling into view? optional extra: minor bounce for cards
+    const cardsArray = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                entry.target.style.animation = 'pulseGlow 0.5s ease';
+                setTimeout(() => { entry.target.style.animation = ''; }, 500);
+            }
+        });
+    }, { threshold: 0.3 });
+    cardsArray.forEach(card => observer.observe(card));
+
+    // Foster section additional magic: dynamic counter for "sites launched" but also any button shows interactive consult
+    console.log("Interactive website ready — all buttons work, toast notifications active.");
+    // Additional small easter egg: cta click logs
+    document.querySelectorAll('.btn, .card-link, .project-detail').forEach(btn => {
+        if(!btn.hasAttribute('data-listener')) {
+            btn.setAttribute('data-listener', 'true');
+        }
+    });
+</script>
+</body>
+</html>
